@@ -26,7 +26,7 @@ export default function AddItem() {
         photo: user?.photoURL,
       },
     };
-    fetch("https://e-dokan-server-dusky.vercel.app/products", {
+    fetch("https://elitedecor-server.vercel.app/products", {
       method: "POST",
       headers: {
         "content-type": "application/json",
@@ -46,18 +46,17 @@ export default function AddItem() {
   };
 
   return (
-    <div className=" py-14 min-h-screen">
+    <div className="py-6 md:py-14 min-h-screen">
       <Head>
         <title>Add Product</title>
       </Head>
 
-      <div className="w-[95%] lg:w-3xl mx-auto bg-white  shadow-xl rounded-xl mt-20 p-5 md:p-10">
+      <div className="w-[95%] lg:w-3xl mx-auto bg-white  shadow-xl rounded-xl mt-0 md:mt-20 p-5 md:p-10">
         <h1 className="text-center text-xl sm:text-2xl md:text-4xl font-bold mb-8">
           Add New <span className="text-[#A86111]">Product</span>
         </h1>
 
         <form onSubmit={handleAddProduct} className="w-full space-y-5">
-         
           <div>
             <label className="block font-semibold mb-1 text-sm">Title</label>
             <input
@@ -69,7 +68,6 @@ export default function AddItem() {
             />
           </div>
 
-          
           <div>
             <label className="block font-semibold mb-1 text-sm">
               Short Description
@@ -83,7 +81,6 @@ export default function AddItem() {
             />
           </div>
 
-          
           <div>
             <label className="block font-semibold mb-1 text-sm">
               Full Description
@@ -97,7 +94,6 @@ export default function AddItem() {
             ></textarea>
           </div>
 
-          
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div>
               <label className="block font-semibold mb-1 text-sm">Price</label>
@@ -129,7 +125,6 @@ export default function AddItem() {
             </div>
           </div>
 
-        
           <div>
             <label className="block font-semibold mb-1 text-sm">
               Image URL (optional)
@@ -141,7 +136,7 @@ export default function AddItem() {
               placeholder="Enter image URL"
             />
           </div>
-          
+
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
             <input
               type="text"
@@ -156,7 +151,7 @@ export default function AddItem() {
               readOnly
             />
           </div>
-          
+
           <button
             type="submit"
             className="btn w-full bg-[#A86111] hover:bg-orange-900 text-white text-sm sm:text-lg py-2 rounded-md transition-all duration-300"

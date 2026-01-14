@@ -10,35 +10,51 @@ export default function Navbar() {
   const pathname = usePathname();
   const links = (
     <>
-      <li
-        className={`text-lg font-medium ${
-          pathname === "/" ? "text-[#A86111] font-bold" : ""
-        }`}
-      >
-        <Link href="/">Home</Link>
+      <li className="group">
+        <Link
+          href="/"
+          className={`text-base font-semibold px-4 py-2 rounded-xl transition-all duration-300 ${pathname === "/"
+            ? "bg-amber-50 text-amber-700"
+            : "text-gray-600 hover:text-amber-600 hover:bg-amber-50/50"
+            }`}
+        >
+          Home
+        </Link>
       </li>
-      <li
-        className={`text-lg font-medium ${
-          pathname.startsWith("/products") ? "text-[#A86111] font-bold" : ""
-        }`}
-      >
-        <Link href="/products">All Products</Link>
+      <li className="group">
+        <Link
+          href="/products"
+          className={`text-base font-semibold px-4 py-2 rounded-xl transition-all duration-300 ${pathname.startsWith("/products")
+            ? "bg-amber-50 text-amber-700"
+            : "text-gray-600 hover:text-amber-600 hover:bg-amber-50/50"
+            }`}
+        >
+          All Products
+        </Link>
       </li>
       {user && (
         <>
-          <li
-            className={`text-lg font-medium ${
-              pathname === "/addProductPage" ? "text-[#A86111] font-bold" : ""
-            }`}
-          >
-            <Link href="/addProductPage">Add Products</Link>
+          <li className="group">
+            <Link
+              href="/addProductPage"
+              className={`text-base font-semibold px-4 py-2 rounded-xl transition-all duration-300 ${pathname === "/addProductPage"
+                ? "bg-amber-50 text-amber-700"
+                : "text-gray-600 hover:text-amber-600 hover:bg-amber-50/50"
+                }`}
+            >
+              Add Products
+            </Link>
           </li>
-          <li
-            className={`text-lg font-medium mb-2 ${
-              pathname === "/manageProducts" ? "text-[#A86111] font-bold" : ""
-            }`}
-          >
-            <Link href="/manageProducts">Manage Products</Link>
+          <li className="group">
+            <Link
+              href="/manageProducts"
+              className={`text-base font-semibold px-4 py-2 rounded-xl transition-all duration-300 ${pathname === "/manageProducts"
+                ? "bg-amber-50 text-amber-700"
+                : "text-gray-600 hover:text-amber-600 hover:bg-amber-50/50"
+                }`}
+            >
+              Manage Products
+            </Link>
           </li>
         </>
       )}
@@ -66,105 +82,99 @@ export default function Navbar() {
       });
   };
   return (
-    <div className="bg-base-300 shadow-2xs sticky top-0 z-50">
-      <div className="navbar w-full lg:w-11/12 mx-auto">
+    <div className="bg-white/70 backdrop-blur-md shadow-sm sticky top-0 z-50 border-b border-gray-100">
+      <div className="navbar px-2 md:px-0 w-full lg:w-10/12 mx-auto py-3">
         <div className="navbar-start">
           <div className="dropdown">
-            <div tabIndex={0} role="button" className=" p-2 lg:hidden">
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                className="h-5 w-5"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth="2"
-                  d="M4 6h16M4 12h16M4 18h16"
-                />
+            <div tabIndex={0} role="button" className="p-2 lg:hidden hover:bg-gray-100 rounded-full transition-colors mr-2">
+              <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6 text-gray-700" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 6h16M4 12h16M4 18h16" />
               </svg>
             </div>
-
-            <ul
-              tabIndex={0}
-              className="menu menu-sm dropdown-content bg-base-300 rounded-box mt-3 w-52 p-2 shadow"
-            >
+            <ul tabIndex={0} className="menu menu-sm dropdown-content bg-white/95 backdrop-blur-lg rounded-2xl mt-4 w-60 p-3  shadow-xl border border-gray-100 animate-in fade-in zoom-in duration-200">
               {links}
             </ul>
           </div>
 
-          <Link href="/">
-            <div className="text-sm sm:text-xl md:text-3xl  font-semibold text-[#A86111] flex items-center gap-1">
-              <Image
-                src="https://qx-plank.myshopify.com/cdn/shop/files/fav-icon.png?v=1738776228&width=240"
-                alt="E-Dokan Logo"
-                width={40}
-                height={40}
-                className="object-cover"
-              />
-              <span>E-Dokan</span>
+          <Link href="/" className="transition-transform hover:scale-105 active:scale-95 duration-200">
+            <div className="flex items-center gap-2">
+              <div className="relative w-10 h-10 md:w-12 md:h-12 overflow-hidden rounded-xl shadow-lg shadow-amber-100/50">
+                <Image
+                  src="/elite_decor_logo.png"
+                  alt="EliteDecor Logo"
+                  width={48}
+                  height={48}
+                  className="object-contain p-1"
+                />
+              </div>
+              <span className="text-xl md:text-2xl font-bold bg-linear-to-r from-amber-700 to-amber-900 bg-clip-text text-transparent">
+                EliteDecor
+              </span>
             </div>
           </Link>
         </div>
 
         <div className="navbar-center hidden lg:flex">
-          <ul className="menu menu-horizontal px-1">{links}</ul>
+          <ul className="menu menu-horizontal px-1 gap-2">
+            {links}
+          </ul>
         </div>
-        <div className="navbar-end space-x-1.5 md:space-x-4">
+        <div className="navbar-end gap-3">
           {user && user.photoURL ? (
-            <>
-              <div className="dropdown dropdown-left">
-                <div tabIndex={0} role="button" className=" m-1">
+            <div className="dropdown dropdown-end">
+              <div tabIndex={0} role="button" className="avatar hover:ring-2 ring-amber-500/30 rounded-full transition-all duration-300">
+                <div className="w-10 md:w-11 rounded-full border-2 border-white shadow-sm overflow-hidden">
                   <Image
-                    className="h-10 md:h-12 rounded-full"
                     src={user.photoURL}
                     width={45}
-                    height={15}
-                    alt="user avator"
+                    height={45}
+                    alt="user avatar"
                   />
                 </div>
-                <div
-                  tabIndex="-1"
-                  className="dropdown-content menu bg-base-300 rounded-box z-1 w-65 p-2 shadow-sm mt-16"
-                >
-                  <div className="border-b-2 border-gray-400">
-                    <h1 className="text-sm md:text-[18px] font-bold pt-2 text-center">
+              </div>
+              <div tabIndex="-1" className="dropdown-content mt-4 z-[1] p-0 shadow-2xl bg-white rounded-2xl w-72 border border-gray-100 overflow-hidden animate-in fade-in slide-in-from-top-4 duration-200">
+                <div className="p-5 bg-linear-to-br from-amber-50 to-orange-50/30">
+                  <div className="flex flex-col items-center">
+                    <Image
+                      className="h-16 w-16 rounded-full border-4 border-white shadow-md mb-3"
+                      src={user.photoURL}
+                      width={64}
+                      height={64}
+                      alt="user profile"
+                    />
+                    <h1 className="text-lg font-bold text-gray-800">
                       {user.displayName}
                     </h1>
-                    <p className="text-xs md:text-sm text-black pb-2 text-center">
+                    <p className="text-sm text-gray-500 truncate w-full text-center px-2">
                       {user.email}
                     </p>
                   </div>
-                  <div>
-                    <button
-                      className=" btn bg-[#A76111] text-white w-full text-[12px] md:text-[15px] my-1 md:my-2"
-                      onClick={handleLogOut}
-                    >
-                      Logout
-                    </button>
-                  </div>
+                </div>
+                <div className="p-4 bg-white">
+                  <button
+                    className="btn w-full bg-amber-600 hover:bg-amber-700 border-none text-white font-semibold rounded-xl transition-all duration-300 shadow-md shadow-amber-200"
+                    onClick={handleLogOut}
+                  >
+                    Logout
+                  </button>
                 </div>
               </div>
-            </>
+            </div>
           ) : (
-            <>
+            <div className="flex items-center gap-2">
               <Link
                 href="/loginPage"
-                className={`text-white bg-[#A76111] text-lg font-medium px-2 py-1 md:px-4 md:py-2 rounded-sm 
-             hover:bg-black transform hover:scale-105 duration-300`}
+                className="btn btn-ghost text-amber-800 font-semibold hover:bg-amber-50 px-5 rounded-xl border-none"
               >
                 Login
               </Link>
               <Link
                 href="/register"
-                className={`text-white bg-[#A76111] text-lg font-medium px-2 py-1 md:px-4 md:py-2  rounded-sm 
-             hover:bg-black transform hover:scale-105 duration-300`}
+                className="btn bg-amber-700 hover:bg-amber-800 text-white font-semibold px-6 rounded-xl border-none shadow-md shadow-amber-200 transition-all duration-300"
               >
                 Register
               </Link>
-            </>
+            </div>
           )}
         </div>
       </div>

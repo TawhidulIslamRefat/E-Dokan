@@ -3,8 +3,8 @@ import Link from "next/link";
 
 export default function Home() {
   return (
-    <section className="w-full bg-[#F7F2EE] my-5 md:my-10">
-      <div className=" w-11/12 mx-auto flex flex-col lg:flex-row items-center justify-between px-6 lg:px-12 py-20 gap-10">
+    <section className="w-full bg-[#F7F2EE] mb-5 md:mb-10 font-medium">
+      <div className=" w-full md:w-10/12 mx-auto flex flex-col lg:flex-row items-center justify-between px-3 lg:px-0 py-20 gap-10">
 
         
         <div className="flex-1">
@@ -21,7 +21,7 @@ export default function Home() {
             Stylish designs that bring warmth to your living space.
           </p>
 
-          <Link href='/products' className=" border hover:bg-[#A76111] px-5 py-3 rounded-sm text-sm tracking-wider duration-300 font-medium">
+          <Link href='/products' className=" border hover:bg-[#A76111] hover:text-white px-5 py-3 rounded-sm text-sm tracking-wider duration-300 font-medium">
             SHOP NOW →
           </Link>
         </div>

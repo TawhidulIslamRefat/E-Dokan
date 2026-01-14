@@ -18,8 +18,8 @@ export default function CustomerSaying() {
   ];
 
   return (
-    <section className="py-20 w-11/12 mx-auto">
-      <h2 className="text-center text-sm tracking-[4px] text-yellow-600">REAL STORIES WITH OUR FURNITURE</h2>
+    <section className="py-20 w-full md:w-10/12 mx-auto">
+      <h2 className="text-center text-sm tracking-[4px] text-yellow-600 font-medium">REAL STORIES WITH OUR FURNITURE</h2>
       <h1 className="text-center text-3xl font-bold mt-2">What Our Customers Are Saying</h1>
 
       <div className="mt-12">

@@ -1,3 +1,4 @@
+"use client";
 import Image from "next/image";
 import Swal from "sweetalert2";
 
@@ -10,9 +11,22 @@ export default function SubscribeSection() {
     "https://qx-plank.myshopify.com/cdn/shop/files/1.jpg?v=1738519306&width=1920",
   ];
 
+  const handleSubmit = (e) => {
+    e.preventDefault();
+
+    Swal.fire({
+      title: "Thanks for subscribing!",
+      text: "We appreciate your subscription.",
+      icon: "success",
+      confirmButtonText: "OK",
+      confirmButtonColor:"#FFBF00"
+    });
+
+    e.target.reset();
+  };
+
   return (
     <section className="bg-[#f8f3ee] py-16">
-     
       <div className="justify-center gap-38 flex-wrap lg-flex hidden">
         {logos.map((logo, i) => (
           <Image
@@ -26,30 +40,30 @@ export default function SubscribeSection() {
         ))}
       </div>
 
-     
       <div className="max-w-7xl mx-auto mt-16 rounded-xl overflow-hidden flex flex-col md:flex-row shadow-lg">
-        
         <div className="bg-[#D1C4B0] w-full md:w-1/2 px-10 py-12 flex flex-col justify-center">
-          <p className="text-sm tracking-[3px] text-gray-700">
+          <p className="text-sm tracking-[3px] text-gray-700 font-medium">
             GET THE LATEST IN FURNITURE TRENDS, EXCLUSIVE OFFERS
           </p>
           <h2 className="text-3xl font-bold mt-3">
             Stay Inspired, Stay Comfortable
           </h2>
 
-          <div className="mt-6">
+          <form onSubmit={handleSubmit} className="mt-6">
             <div className="flex items-center bg-white rounded-lg border px-4 py-3">
               <input
                 type="email"
                 placeholder="Your email"
                 className="flex-1 outline-none text-gray-700"
+                required
               />
-              <button className="text-gray-600">→</button>
+              <button type="submit" className="text-gray-600">
+                →
+              </button>
             </div>
-          </div>
+          </form>
         </div>
 
-       
         <div className="w-full md:w-1/2">
           <Image
             src="https://qx-plank.myshopify.com/cdn/shop/articles/blog-5_d28def92-20a2-47d3-b862-0e3c887f8047_360x.jpg?v=1747553776"
@@ -61,5 +75,5 @@ export default function SubscribeSection() {
         </div>
       </div>
     </section>
-  );
+  );
 }

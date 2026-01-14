@@ -1,70 +1,85 @@
+import Image from "next/image";
+import Link from "next/link";
+import { FaFacebookF, FaTwitter, FaInstagram, FaLinkedinIn } from "react-icons/fa";
+
 export default function Footer() {
   return (
-   <div className="bg-base-300">
-      <footer className="footer sm:footer-horizontal w-full md:w-10/12 mx-auto text-base-content p-10 text-[16px] font-medium">
-        <nav className="space-y-1">
-          <h6 className="footer-title">Services</h6>
-          <a className="link link-hover">Add Product</a>
-          <a className="link link-hover">Design</a>
-          <a className="link link-hover">Marketing</a>
-          <a className="link link-hover">Manage Products</a>
-        </nav>
-        <nav className="space-y-1">
-          <h6 className="footer-title">Company</h6>
-          <a className="link link-hover">About us</a>
-          <a className="link link-hover">Contact</a>
-          <a className="link link-hover">All Products</a>
-        </nav>
-        <nav className="space-y-1">
-          <h6 className="footer-title">Legal</h6>
-          <a className="link link-hover">Terms of use</a>
-          <a className="link link-hover">Privacy policy</a>
-          <a className="link link-hover">Cookie policy</a>
-        </nav>
-        <nav className="space-y-1">
-          <h6 className="footer-title">Social</h6>
-          <div className="grid grid-flow-col gap-4">
-            <a>
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="24"
-                height="24"
-                viewBox="0 0 24 24"
-                className="fill-current"
-              >
-                <path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"></path>
-              </svg>
+    <div className="bg-gray-700 text-gray-300 font-medium">
+      <footer className="footer w-full lg:w-10/12 mx-auto py-16 px-6 lg:px-0 flex flex-col lg:grid lg:grid-cols-4 gap-10 md:gap-25">
+        <div className="space-y-6 col-span-1 lg:col-span-1.5">
+          <Link href="/" className="flex items-center gap-3 group">
+            <div className="relative w-12 h-12 overflow-hidden rounded-xl shadow-lg shadow-amber-900/20 bg-white p-1">
+              <Image
+                src="/elite_decor_logo.png"
+                alt="EliteDecor Logo"
+                width={48}
+                height={48}
+                className="object-contain"
+              />
+            </div>
+            <span className="text-2xl font-bold text-white group-hover:text-amber-500 transition-colors">
+              EliteDecor
+            </span>
+          </Link>
+          <p className="text-sm leading-relaxed max-w-xs opacity-80">
+            Elevating your living spaces with premium home decor and timeless designs. Experience the art of luxury living with EliteDecor.
+          </p>
+          <div className="flex items-center gap-4">
+            <a href="#" className="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-amber-600 hover:text-white transition-all duration-300 shadow-lg">
+              <FaFacebookF size={18} />
             </a>
-            <a>
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="24"
-                height="24"
-                viewBox="0 0 24 24"
-                className="fill-current"
-              >
-                <path d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z"></path>
-              </svg>
+            <a href="#" className="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-amber-600 hover:text-white transition-all duration-300 shadow-lg">
+              <FaTwitter size={18} />
             </a>
-            <a>
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="24"
-                height="24"
-                viewBox="0 0 24 24"
-                className="fill-current"
-              >
-                <path d="M9 8h-3v4h3v12h5v-12h3.642l.358-4h-4v-1.667c0-.955.192-1.333 1.115-1.333h2.885v-5h-3.808c-3.596 0-5.192 1.583-5.192 4.615v3.385z"></path>
-              </svg>
+            <a href="#" className="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-amber-600 hover:text-white transition-all duration-300 shadow-lg">
+              <FaInstagram size={18} />
+            </a>
+            <a href="#" className="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-amber-600 hover:text-white transition-all duration-300 shadow-lg">
+              <FaLinkedinIn size={18} />
             </a>
           </div>
-        </nav>
+        </div>
+
+        {/* Services Column */}
+        <div className="space-y-5">
+          <h6 className="text-white font-bold text-lg uppercase tracking-wider">Services</h6>
+          <nav className="flex flex-col gap-3">
+            <Link href="/addProductPage" className="hover:text-amber-500 transition-colors inline-block">Add Product</Link>
+            <Link href="/products" className="hover:text-amber-500 transition-colors inline-block">Design Consultation</Link>
+            <Link href="/manageProducts" className="hover:text-amber-500 transition-colors inline-block">Manage Products</Link>
+          </nav>
+        </div>
+
+        {/* Company Column */}
+        <div className="space-y-5">
+          <h6 className="text-white font-bold text-lg uppercase tracking-wider">Company</h6>
+          <nav className="flex flex-col gap-3">
+            <Link href="/" className="hover:text-amber-500 transition-colors inline-block">About Us</Link>
+            <Link href="/" className="hover:text-amber-500 transition-colors inline-block">Contact</Link>
+            <Link href="/products" className="hover:text-amber-500 transition-colors inline-block">All Products</Link>
+          </nav>
+        </div>
+
+        {/* Legal Column */}
+        <div className="space-y-5">
+          <h6 className="text-white font-bold text-lg uppercase tracking-wider">Legal</h6>
+          <nav className="flex flex-col gap-3">
+            <Link href="/" className="hover:text-amber-500 transition-colors inline-block">Terms of Use</Link>
+            <Link href="/" className="hover:text-amber-500 transition-colors inline-block">Privacy Policy</Link>
+            <Link href="/" className="hover:text-amber-500 transition-colors inline-block">Cookie Policy</Link>
+          </nav>
+        </div>
       </footer>
-      <aside className="text-[16px] font-medium py-2 text-gray-600 text-center bg-[#a7763a]">
-        <p>
-          Copyright © {new Date().getFullYear()} - All right reserved by E-Dokan
-        </p>
-      </aside>
+
+      {/* Copyright Bar */}
+      <div className="border-t border-gray-800">
+        <aside className="text-sm font-medium py-6 text-gray-400 text-center bg-gray-900">
+          <p>
+            Copyright © {new Date().getFullYear()} - All rights reserved by{" "}
+            <span className="text-amber-600 font-bold italic">EliteDecor</span>
+          </p>
+        </aside>
+      </div>
     </div>
   );
 }

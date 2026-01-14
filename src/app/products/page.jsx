@@ -13,7 +13,7 @@ export default function ItemList() {
   const router = useRouter();
 
   useEffect(() => {
-    fetch("https://e-dokan-server-dusky.vercel.app/products")
+    fetch("https://elitedecor-server.vercel.app/products")
       .then((res) => res.json())
       .then((data) => {
         setProducts(data);
@@ -29,12 +29,11 @@ export default function ItemList() {
     );
   });
 
-  if (loading) return <Loading></Loading>
+  if (loading) return <Loading></Loading>;
 
   return (
-    <div className=" w-11/12 mx-auto px-4 py-10">
+    <div className=" w-full md:w-10/12 mx-auto px-2 md:px-0 py-10">
       <div className="flex flex-col lg:flex-row items-center justify-between mb-20 gap-6">
-       
         <div className="flex-1 flex flex-col justify-center text-center lg:text-left gap-4">
           <h1 className="text-4xl font-bold mb-2">Our Products</h1>
           <p className="text-gray-500 text-lg max-w-3xl">
@@ -43,7 +42,6 @@ export default function ItemList() {
             selections, find everything you need in one place.
           </p>
 
-          
           <div className="flex flex-col md:flex-row gap-4 mt-6 justify-center lg:justify-start">
             <input
               type="text"
@@ -55,7 +53,6 @@ export default function ItemList() {
           </div>
         </div>
 
-        
         <div className="w-full lg:w-1/3 flex justify-center flex-1">
           <Image
             src="https://qx-plank.myshopify.com/cdn/shop/files/11.jpg?v=1739097813&width=1920"
@@ -69,7 +66,7 @@ export default function ItemList() {
       <div>
         <h1 className="text-4xl font-bold text-center py-10">All Products</h1>
       </div>
-     
+
       {filteredProducts.length > 0 ? (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {filteredProducts.map((product) => (

@@ -8,11 +8,11 @@ export default function MarqueeSection() {
       <Marquee gradient={false} speed={150}>
         <span className="mx-6 text-xl font-semibold flex items-center gap-2">
           <Image
-            src="https://qx-plank.myshopify.com/cdn/shop/files/fav-icon.png?v=1738776228&width=240"
-            alt="E-Dokan Logo"
+            src="/elite_decor_logo.png"
+            alt="EliteDecor Logo"
             height={40}
             width={40}
-            className="object-cover"
+            className="object-contain"
           />
           <span className=" text-lg md:text-2xl font-bold text-white">Free Shipping on Orders Over $500</span>
         </span>
@@ -20,44 +20,44 @@ export default function MarqueeSection() {
         <span className="mx-6 text-xl font-semibold flex items-center gap-2">
           <div>
             <Image
-            src="https://qx-plank.myshopify.com/cdn/shop/files/fav-icon.png?v=1738776228&width=240"
-            alt="E-Dokan Logo"
-            width={40}
-            height={40}
-            className="object-cover"
-          />
+              src="/elite_decor_logo.png"
+              alt="EliteDecor Logo"
+              width={40}
+              height={40}
+              className="object-contain"
+            />
           </div>
           <span className="text-lg md:text-2xl font-bold text-white">Buy More, Save More</span>
         </span>
 
         <span className="mx-6 text-xl font-semibold flex items-center gap-2">
           <Image
-            src="https://qx-plank.myshopify.com/cdn/shop/files/fav-icon.png?v=1738776228&width=240"
-            alt="E-Dokan Logo"
+            src="/elite_decor_logo.png"
+            alt="EliteDecor Logo"
             width={40}
             height={40}
-            className="object-cover"
+            className="object-contain"
           />
           <span className="text-lg md:text-2xl font-bold text-white">Upgrade Your Home – Save 20%</span>
         </span>
 
         <span className="mx-6 text-xl font-semibold flex items-center gap-2">
           <Image
-            src="https://qx-plank.myshopify.com/cdn/shop/files/fav-icon.png?v=1738776228&width=240"
-            alt="E-Dokan Logo"
+            src="/elite_decor_logo.png"
+            alt="EliteDecor Logo"
             width={40}
             height={40}
-            className="object-cover"
+            className="object-contain"
           />
           <span className="text-lg md:text-2xl font-bold text-white">Free Assembly on All Orders</span>
         </span>
         <span className="mx-6 text-xl font-semibold flex items-center gap-2">
           <Image
-            src="https://qx-plank.myshopify.com/cdn/shop/files/fav-icon.png?v=1738776228&width=240"
-            alt="E-Dokan Logo"
+            src="/elite_decor_logo.png"
+            alt="EliteDecor Logo"
             width={40}
             height={40}
-            className="object-cover"
+            className="object-contain"
           />
           <span className="text-lg md:text-2xl font-bold text-white">Limited Time Offer – 15% Off</span>
         </span>
