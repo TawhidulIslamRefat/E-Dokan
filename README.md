@@ -1,4 +1,4 @@
-# E-Dokan
+# EliteDecor
 
 ## Short Project Description
 E-Dokan is a modern e-commerce platform built with **Next.js 13 (App Router)** and **Tailwind CSS**.  
