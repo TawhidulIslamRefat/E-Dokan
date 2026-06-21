@@ -1,10 +1,12 @@
 "use client";
 
-import { use, useState } from "react";
+import { use } from "react";
 import Head from "next/head";
 import { AuthContext } from "@/Context/AuthContext";
 import { useRouter } from "next/navigation";
 import Swal from "sweetalert2";
+import { Package, DollarSign, Calendar, AlertCircle, Image as ImageIcon, FileText, User } from "lucide-react";
+
 export default function AddItem() {
   const { user } = use(AuthContext);
   const router = useRouter();
@@ -28,7 +30,8 @@ export default function AddItem() {
     };
     fetch("https://elitedecor-server.vercel.app/products", {
       method: "POST",
-      headers: {
+      headers:
+{
         "content-type": "application/json",
       },
       body: JSON.stringify(newProduct),
@@ -36,7 +39,7 @@ export default function AddItem() {
       .then((res) => res.json())
       .then(() => {
         Swal.fire({
-          title: "Property Added !",
+          title: "Product Added !",
           text: "Your product listing has been successfully posted",
           icon: "success",
           confirmButtonColor: "#A76111",
@@ -46,119 +49,171 @@ export default function AddItem() {
   };
 
   return (
-    <div className="py-6 md:py-14 min-h-screen">
+    <div className="min-h-screen bg-gradient-to-br from-gray-50 to-amber-50/30 py-12 px-4">
       <Head>
-        <title>Add Product</title>
+        <title>Add Product - EliteDecor</title>
       </Head>
 
-      <div className="w-[95%] lg:w-3xl mx-auto bg-white  shadow-xl rounded-xl mt-0 md:mt-20 p-5 md:p-10">
-        <h1 className="text-center text-xl sm:text-2xl md:text-4xl font-bold mb-8">
-          Add New <span className="text-[#A86111]">Product</span>
-        </h1>
-
-        <form onSubmit={handleAddProduct} className="w-full space-y-5">
-          <div>
-            <label className="block font-semibold mb-1 text-sm">Title</label>
-            <input
-              type="text"
-              name="title"
-              className="input input-bordered w-full"
-              placeholder="Enter title"
-              required
-            />
+      <div className="w-full max-w-4xl mx-auto">
+        {/* Header */}
+        <div className="text-center mb-10">
+          <div className="inline-flex items-center gap-2 bg-amber-100 text-amber-700 px-4 py-2 rounded-full text-sm font-bold mb-4">
+            <Package size={16} />
+            <span>New Listing</span>
           </div>
+          <h1 className="text-3xl md:text-5xl font-black text-gray-900 mb-3">
+            Add New Product
+          </h1>
+          <p className="text-gray-500 text-lg">
+            Fill in the details to list a new product in your inventory
+          </p>
+        </div>
 
-          <div>
-            <label className="block font-semibold mb-1 text-sm">
-              Short Description
-            </label>
-            <input
-              type="text"
-              name="shortDescription"
-              className="input input-bordered w-full"
-              placeholder="Enter short description"
-              required
-            />
-          </div>
-
-          <div>
-            <label className="block font-semibold mb-1 text-sm">
-              Full Description
-            </label>
-            <textarea
-              name="fullDescription"
-              className="textarea textarea-bordered w-full"
-              rows="4"
-              placeholder="Enter full description"
-              required
-            ></textarea>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+        {/* Form Card */}
+        <div className="bg-white rounded-[2.5rem] shadow-2xl border border-gray-100 p-8 md:p-12">
+          <form onSubmit={handleAddProduct} className="space-y-6">
+            {/* Product Title */}
             <div>
-              <label className="block font-semibold mb-1 text-sm">Price</label>
-              <input
-                type="number"
-                name="price"
-                className="input input-bordered w-full"
-                placeholder="Enter price"
-              />
-            </div>
-            <div>
-              <label className="block font-semibold mb-1 text-sm">Date</label>
-              <input
-                type="date"
-                name="date"
-                className="input input-bordered w-full"
-              />
-            </div>
-            <div>
-              <label className="block font-semibold mb-1 text-sm">
-                Priority
+              <label className="flex items-center gap-2 text-sm font-bold text-gray-700 mb-2">
+                <FileText size={16} className="text-amber-600" />
+                Product Title
               </label>
-              <select name="priority" className="select select-bordered w-full">
-                <option value="">Select priority</option>
-                <option value="High">High</option>
-                <option value="Medium">Medium</option>
-                <option value="Low">Low</option>
-              </select>
+              <input
+                type="text"
+                name="title"
+                className="w-full px-4 py-3.5 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent transition-all"
+                placeholder="e.g., Modern Velvet Sofa"
+                required
+              />
             </div>
-          </div>
 
-          <div>
-            <label className="block font-semibold mb-1 text-sm">
-              Image URL (optional)
-            </label>
-            <input
-              type="text"
-              name="image"
-              className="input input-bordered w-full"
-              placeholder="Enter image URL"
-            />
-          </div>
+            {/* Short Description */}
+            <div>
+              <label className="flex items-center gap-2 text-sm font-bold text-gray-700 mb-2">
+                <FileText size={16} className="text-amber-600" />
+                Short Description
+              </label>
+              <input
+                type="text"
+                name="shortDescription"
+                className="w-full px-4 py-3.5 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent transition-all"
+                placeholder="Brief product summary (1-2 lines)"
+                required
+              />
+            </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-            <input
-              type="text"
-              value={user?.displayName || ""}
-              className="input input-bordered w-full bg-gray-100 "
-              readOnly
-            />
-            <input
-              type="email"
-              value={user?.email || ""}
-              className="input input-bordered w-full bg-gray-100"
-              readOnly
-            />
-          </div>
+            {/* Full Description */}
+            <div>
+              <label className="flex items-center gap-2 text-sm font-bold text-gray-700 mb-2">
+                <FileText size={16} className="text-amber-600" />
+                Full Description
+              </label>
+              <textarea
+                name="fullDescription"
+                className="w-full px-4 py-3.5 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent transition-all resize-none"
+                rows="5"
+                placeholder="Detailed product description with features and specifications"
+                required
+              ></textarea>
+            </div>
 
-          <button
-            type="submit"
-            className="btn w-full bg-[#A86111] hover:bg-orange-900 text-white text-sm sm:text-lg py-2 rounded-md transition-all duration-300"
-          >
-            Add Product
-          </button>
-        </form>
+            {/* Grid for Price, Date, Priority */}
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              {/* Price */}
+              <div>
+                <label className="flex items-center gap-2 text-sm font-bold text-gray-700 mb-2">
+                  <DollarSign size={16} className="text-green-600" />
+                  Price (USD)
+                </label>
+                <input
+                  type="number"
+                  name="price"
+                  step="0.01"
+                  className="w-full px-4 py-3.5 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent transition-all"
+                  placeholder="0.00"
+                  required
+                />
+              </div>
+
+              {/* Date */}
+              <div>
+                <label className="flex items-center gap-2 text-sm font-bold text-gray-700 mb-2">
+                  <Calendar size={16} className="text-blue-600" />
+                  Listing Date
+                </label>
+                <input
+                  type="date"
+                  name="date"
+                  className="w-full px-4 py-3.5 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent transition-all"
+                  required
+                />
+              </div>
+
+              {/* Priority */}
+              <div>
+                <label className="flex items-center gap-2 text-sm font-bold text-gray-700 mb-2">
+                  <AlertCircle size={16} className="text-red-600" />
+                  Priority
+                </label>
+                <select 
+                  name="priority" 
+                  className="w-full px-4 py-3.5 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent transition-all bg-white"
+                  required
+                >
+                  <option value="">Select</option>
+                  <option value="High">High</option>
+                  <option value="Medium">Medium</option>
+                  <option value="Low">Low</option>
+                </select>
+              </div>
+            </div>
+
+            {/* Image URL */}
+            <div>
+              <label className="flex items-center gap-2 text-sm font-bold text-gray-700 mb-2">
+                <ImageIcon size={16} className="text-purple-600" />
+                Product Image URL <span className="text-gray-400 font-normal">(Optional)</span>
+              </label>
+              <input
+                type="text"
+                name="image"
+                className="w-full px-4 py-3.5 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent transition-all"
+                placeholder="https://example.com/image.jpg"
+              />
+            </div>
+
+            {/* Posted By (Read-only) */}
+            <div className="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <label className="flex items-center gap-2 text-sm font-bold text-gray-700 mb-4">
+                <User size={16} className="text-amber-600" />
+                Posted By
+              </label>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <input
+                  type="text"
+                  value={user?.displayName || ""}
+                  className="w-full px-4 py-3 bg-white border border-gray-200 rounded-xl text-gray-600 font-medium"
+                  readOnly
+                />
+                <input
+                  type="email"
+                  value={user?.email || ""}
+                  className="w-full px-4 py-3 bg-white border border-gray-200 rounded-xl text-gray-600 font-medium"
+                  readOnly
+                />
+              </div>
+            </div>
+
+            {/* Submit Button */}
+            <button
+              type="submit"
+              className="w-full bg-gradient-to-r from-amber-600 to-orange-600 hover:from-amber-700 hover:to-orange-700 text-white font-bold py-4 rounded-xl transition-all duration-300 shadow-lg shadow-amber-900/25 hover:shadow-xl flex items-center justify-center gap-2 text-lg"
+            >
+              <Package size={20} />
+              Add Product to Inventory
+            </button>
+          </form>
+        </div>
       </div>
     </div>
   );

@@ -32,6 +32,39 @@ export default function Navbar() {
           All Products
         </Link>
       </li>
+      <li className="group">
+        <Link
+          href="/about"
+          className={`text-base font-semibold px-4 py-2 rounded-xl transition-all duration-300 ${pathname === "/about"
+            ? "bg-amber-50 text-amber-700"
+            : "text-gray-600 hover:text-amber-600 hover:bg-amber-50/50"
+            }`}
+        >
+          About Us
+        </Link>
+      </li>
+      <li className="group">
+        <Link
+          href="/blog"
+          className={`text-base font-semibold px-4 py-2 rounded-xl transition-all duration-300 ${pathname === "/blog"
+            ? "bg-amber-50 text-amber-700"
+            : "text-gray-600 hover:text-amber-600 hover:bg-amber-50/50"
+            }`}
+        >
+          Blog
+        </Link>
+      </li>
+      <li className="group">
+        <Link
+          href="/contact"
+          className={`text-base font-semibold px-4 py-2 rounded-xl transition-all duration-300 ${pathname === "/contact"
+            ? "bg-amber-50 text-amber-700"
+            : "text-gray-600 hover:text-amber-600 hover:bg-amber-50/50"
+            }`}
+        >
+          Contact
+        </Link>
+      </li>
       {user && (
         <>
           <li className="group">
@@ -82,8 +115,8 @@ export default function Navbar() {
       });
   };
   return (
-    <div className="bg-white/70 backdrop-blur-md shadow-sm sticky top-0 z-50 border-b border-gray-100">
-      <div className="navbar px-2 md:px-0 w-full lg:w-10/12 mx-auto py-3">
+    <div className="bg-white/95 backdrop-blur-md shadow-sm sticky top-0 z-50 border-b border-gray-100">
+      <div className="navbar px-2 md:px-0 w-full lg:w-10/12 mx-auto py-2">
         <div className="navbar-start">
           <div className="dropdown">
             <div tabIndex={0} role="button" className="p-2 lg:hidden hover:bg-gray-100 rounded-full transition-colors mr-2">
@@ -97,18 +130,16 @@ export default function Navbar() {
           </div>
 
           <Link href="/" className="transition-transform hover:scale-105 active:scale-95 duration-200">
-            <div className="flex items-center gap-2">
-              <div className="relative w-10 h-10 md:w-12 md:h-12 overflow-hidden rounded-xl shadow-lg shadow-amber-100/50">
-                <Image
-                  src="/elite_decor_logo.png"
-                  alt="EliteDecor Logo"
-                  width={48}
-                  height={48}
-                  className="object-contain p-1"
-                />
+            <div className="flex items-center gap-2.5">
+              <div className="relative w-9 h-9 md:w-10 md:h-10">
+                <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full h-full">
+                  <rect x="15" y="15" width="70" height="70" rx="12" fill="#B87333" />
+                  <path d="M30 35h40M30 50h40M30 65h30" stroke="white" strokeWidth="4" strokeLinecap="round"/>
+                  <circle cx="72" cy="65" r="4" fill="white"/>
+                </svg>
               </div>
-              <span className="text-xl md:text-2xl font-bold bg-linear-to-r from-amber-700 to-amber-900 bg-clip-text text-transparent">
-                EliteDecor
+              <span className="text-lg md:text-xl font-black text-gray-900 tracking-tight">
+                Elite<span className="text-amber-700">Decor</span>
               </span>
             </div>
           </Link>

@@ -8,16 +8,14 @@ export default function Footer() {
       <footer className="footer w-full lg:w-10/12 mx-auto py-16 px-6 lg:px-0 flex flex-col lg:grid lg:grid-cols-4 gap-10 md:gap-25">
         <div className="space-y-6 col-span-1 lg:col-span-1.5">
           <Link href="/" className="flex items-center gap-3 group">
-            <div className="relative w-12 h-12 overflow-hidden rounded-xl shadow-lg shadow-amber-900/20 bg-white p-1">
-              <Image
-                src="/elite_decor_logo.png"
-                alt="EliteDecor Logo"
-                width={48}
-                height={48}
-                className="object-contain"
-              />
+            <div className="w-12 h-12">
+              <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full h-full">
+                <rect x="15" y="15" width="70" height="70" rx="12" fill="white" />
+                <path d="M30 35h40M30 50h40M30 65h30" stroke="#B87333" strokeWidth="4" strokeLinecap="round"/>
+                <circle cx="72" cy="65" r="4" fill="#B87333"/>
+              </svg>
             </div>
-            <span className="text-2xl font-bold text-white group-hover:text-amber-500 transition-colors">
+            <span className="text-2xl font-black text-white group-hover:text-amber-400 transition-colors">
               EliteDecor
             </span>
           </Link>
